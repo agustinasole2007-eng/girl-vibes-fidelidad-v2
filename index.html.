@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Girl Vibes Nails — Club de Clientas Fieles</title>
+  <style>
+    :root {
+      --bordo: #5a1832;
+      --bordo-oscuro: #3c0d20;
+      --rosa: #e89ab5;
+      --rosa-claro: #fcebf1;
+      --crema: #fff9f5;
+      --texto: #2b1620;
+      --borde: #ebd3dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--crema) 0%, var(--rosa-claro) 100%);
+      color: var(--texto);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .app { max-width: 540px; margin: 0 auto; }
+    header {
+      background: var(--bordo);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(90, 24, 50, 0.18);
+    }
+    header h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.4px; }
+    header p { margin: 6px 0 0; font-size: 0.9rem; opacity: 0.92; }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .tab {
+      border: 1.5px solid var(--bordo);
+      background: #fff;
+      color: var(--bordo);
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--bordo); color: #fff; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(90, 24, 50, 0.06);
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d8b5c2;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    button.btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bordo);
+      color: #fff;
+      margin-top: 4px;
+    }
+    button.btn.sec {
+      background: var(--rosa-claro);
+      color: var(--bordo);
+      border: 1px solid var(--rosa);
+    }
+    .sellos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .sello {
+      border: 2px dashed var(--rosa);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--bordo);
+      background: var(--crema);
+    }
+    .sello.marcado {
+      border-style: solid;
+      background: var(--bordo);
+      color: #fff;
+    }
+    .codigo-box {
+      background: var(--rosa-claro);
+      border: 1px solid var(--rosa);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .cliente-item {
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--crema);
+    }
+    .acciones { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .acciones button { flex: 1; min-width: 90px; padding: 8px; font-size: 0.82rem; }
+    .historial { font-size: 0.83rem; color: #5b3b49; margin-top: 8px; }
+    .hidden { display: none; }
+    .nota { font-size: 0.78rem; color: #6d4756; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Girl Vibes Nails</h1>
+      <p>Club de Clientas Fieles · 6 sellos = beneficio especial</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" id="tabClienta" onclick="cambiarVista('clienta')">Vista Clienta</button>
+      <button class="tab" id="tabDuena" onclick="cambiarVista('duena')">Panel Dueña</button>
+    </div>
+
+    <section id="vistaClienta">
+      <div class="card">
+        <h3>Consultar mi tarjeta</h3>
+        <label for="buscarCodigo">Ingresá tu código (ej. GV-1042)</label>
+        <input id="buscarCodigo" placeholder="GV-0000" />
+        <button class="btn" onclick="verTarjeta()">Ver mis sellos</button>
+        <div id="tarjetaResultado" class="hidden" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>Registrarme en el club</h3>
+        <label for="nombreClienta">Nombre y apellido</label>
+        <input id="nombreClienta" placeholder="Ej. Sofía Gómez" />
+        <label for="telClienta">WhatsApp (opcional)</label>
+        <input id="telClienta" placeholder="Ej. 297..." />
+        <button class="btn" onclick="registrarClienta()">Crear mi código</button>
+        <div id="registroResultado"></div>
+      </div>
+    </section>
+
+    <section id="vistaDuena" class="hidden">
+      <div class="card" id="loginDuena">
+        <h3>Acceso Dueña</h3>
+        <label for="pinInput">PIN de gestión</label>
+        <input id="pinInput" type="password" placeholder="••••" />
+        <button class="btn" onclick="validarPin()">Ingresar</button>
+      </div>
+
+      <div id="panelDuena" class="hidden">
+        <div class="card">
+          <h3>Clientas registradas</h3>
+          <input id="filtroDuena" placeholder="Buscar por nombre o código..." oninput="renderLista()" />
+          <div id="listaClientas"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="nota">
+      Nota: este archivo guarda datos en el navegador de cada dispositivo (localStorage). Para sincronizar entre celulares sin depender de un solo equipo, podés conectarlo luego a Google Sheets o Apps Script.
+    </p>
+  </div>
+
+  <script>
+    const PIN_DUENA = "2026";
+    const META_SELLOS = 6;
+    const KEY = "gv_fidelidad_v1";
+    let desbloqueada = false;
+
+    function leerDatos() {
+      try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+      catch { return []; }
+    }
+    function guardarDatos(lista) {
+      localStorage.setItem(KEY, JSON.stringify(lista));
+    }
+    function cambiarVista(vista) {
+      document.getElementById("vistaClienta").classList.toggle("hidden", vista !== "clienta");
+      document.getElementById("vistaDuena").classList.toggle("hidden", vista !== "duena");
+      document.getElementById("tabClienta").classList.toggle("active", vista === "clienta");
+      document.getElementById("tabDuena").classList.toggle("active", vista === "duena");
+      if (vista === "duena" && desbloqueada) renderLista();
+    }
+    function generarCodigo(lista) {
+      let codigo = "";
+      do {
+        const n = Math.floor(1000 + Math.random() * 9000);
+        codigo = "GV-" + n;
+      } while (lista.some(c => c.codigo === codigo));
+      return codigo;
+    }
+    function registrarClienta() {
+      const nombre = document.getElementById("nombreClienta").value.trim();
+      const tel = document.getElementById("telClienta").value.trim();
+      if (!nombre) return alert("Escribí tu nombre.");
+      const lista = leerDatos();
+      const codigo = generarCodigo(lista);
+      const nueva = {
+        codigo,
+        nombre,
+        tel,
+        sellos: 0,
+        historial: [{ fecha: new Date().toLocaleDateString("es-AR"), detalle: "Registro en el club" }]
+      };
+      lista.unshift(nueva);
+      guardarDatos(lista);
+      document.getElementById("nombreClienta").value = "";
+      document.getElementById("telClienta").value = "";
+      document.getElementById("registroResultado").innerHTML = `
+        <div class="codigo-box" style="margin-top:12px;">
+          <span>Tu código: ${codigo}</span>
+          <button class="btn sec" style="width:auto;padding:6px 10px;" onclick="copiarCodigo('${codigo}')">Copiar</button>
+        </div>
+      `;
+      document.getElementById("buscarCodigo").value = codigo;
+      verTarjeta();
+    }
+    function copiarCodigo(codigo) {
+      navigator.clipboard?.writeText(codigo);
+      alert("Código " + codigo + " copiado.");
+    }
+    function verTarjeta() {
+      const code = document.getElementById("buscarCodigo").value.trim().toUpperCase();
+      const cliente = leerDatos().find(c => c.codigo === code);
+      const box = document.getElementById("tarjetaResultado");
+      box.classList.remove("hidden");
+      if (!cliente) {
+        box.innerHTML = "<p>No encontramos ese código. Revisá que esté bien escrito.</p>";
+        return;
+      }
+      let sellosHtml = "";
+      for (let i = 1; i <= META_SELLOS; i++) {
+        const ok = i <= cliente.sellos;
+        sellosHtml += `<div class="sello ${ok ? "marcado" : ""}">${ok ? "★ Sello " + i : "Sello " + i}</div>`;
+      }
+      const hist = cliente.historial.map(h => `<li>${h.fecha} — ${h.detalle}</li>`).join("");
+      box.innerHTML = `
+        <strong>${cliente.nombre}</strong> (${cliente.codigo})
+        <div class="sellos">${sellosHtml}</div>
+        <p style="margin:0;font-size:0.9rem;">Progreso: <strong>${cliente.sellos} / ${META_SELLOS}</strong></p>
+        <ul class="historial">${hist}</ul>
+      `;
+    }
+    function validarPin() {
+      if (document.getElementById("pinInput").value === PIN_DUENA) {
+        desbloqueada = true;
+        document.getElementById("loginDuena").classList.add("hidden");
+        document.getElementById("panelDuena").classList.remove("hidden");
+        renderLista();
+      } else {
+        alert("PIN incorrecto.");
+      }
+    }
+    function sumarSello(codigo, servicio) {
+      const lista = leerDatos();
+      const c = lista.find(x => x.codigo === codigo);
+      if (!c) return;
+      c.sellos = Math.min(META_SELLOS, c.sellos + 1);
+      c.historial.unshift({ fecha: new Date().toLocaleDateString("es-AR"), detalle: servicio });
+      guardarDatos(lista);
+      renderLista();
+    }
+    function canjearPremio(codigo) {
+      const lista = leerDatos();
+      const c = lista.find(x => x.codigo === codigo);
+      if (!c) return;
+      c.sellos = 0;
+      c.historial.unshift({ fecha: new Date().toLocaleDateString("es-AR"), detalle: "Canje de beneficio (tarjeta reiniciada)" });
+      guardarDatos(lista);
+      renderLista();
+    }
+    function renderLista() {
+      const q = (document.getElementById("filtroDuena")?.value || "").trim().toLowerCase();
+      const lista = leerDatos().filter(c =>
+        c.nombre.toLowerCase().includes(q) || c.codigo.toLowerCase().includes(q)
+      );
+      const cont = document.getElementById("listaClientas");
+      if (!lista.length) {
+        cont.innerHTML = "<p>Todavía no hay clientas cargadas en este navegador.</p>";
+        return;
+      }
+      cont.innerHTML = lista.map(c => `
+        <div class="cliente-item">
+          <strong>${c.nombre}</strong> · <span>${c.codigo}</span><br/>
+          <small>Sellos: ${c.sellos}/${META_SELLOS}</small>
+          <div class="acciones">
+            <button class="btn" onclick="sumarSello('${c.codigo}', 'Semipermanente')">+ Semi</button>
+            <button class="btn" onclick="sumarSello('${c.codigo}', 'Capping / Soft Gel')">+ Capping/Soft</button>
+            <button class="btn" onclick="sumarSello('${c.codigo}', 'Polygel / Rusa')">+ Polygel/Rusa</button>
+            <button class="btn sec" onclick="canjearPremio('${c.codigo}')">Canjear</button>
+          </div>
+        </div>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
